@@ -422,7 +422,11 @@
     if (!Reveal.isReady() || !Reveal.isScrollView()) return;
     var position = Reveal.getIndices();
     clearTimeout(rotationTimer);
-    rotationTimer = setTimeout(function () { Reveal.slide(position.h, position.v); }, 350);
+    rotationTimer = setTimeout(function () {
+      var slide = Reveal.getSlide(position.h, position.v);
+      var page = slide && slide.closest('.scroll-page');
+      if (page) page.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }, 350);
   });
   Reveal.initialize({
     hash: true,
