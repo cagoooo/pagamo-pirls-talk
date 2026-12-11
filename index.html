@@ -413,6 +413,10 @@
 <script>
   Reveal.initialize({
     hash: true,
+    // 固定本次開啟時的檢視模式。Reveal 離開捲動模式會用舊 HTML 重建投影片，
+    // 使即時資料、QR Code 與事件處理失效；旋轉時只縮放，不重建內容。
+    view: window.innerWidth <= 435 ? 'scroll' : null,
+    scrollActivationWidth: null,
     width: 1280,
     height: 720,
     margin: 0.03,
