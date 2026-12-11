@@ -411,6 +411,19 @@
 <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
+  // 捲動模式轉向時，頁面高度改變會讓相同捲動位置落到別頁。
+  // 先記住目前頁碼，等版面尺寸穩定後回到同一頁。
+  var portraitBeforeResize = window.innerHeight > window.innerWidth;
+  var rotationTimer;
+  window.addEventListener('resize', function () {
+    var portrait = window.innerHeight > window.innerWidth;
+    if (portrait === portraitBeforeResize) return;
+    portraitBeforeResize = portrait;
+    if (!Reveal.isReady() || !Reveal.isScrollView()) return;
+    var position = Reveal.getIndices();
+    clearTimeout(rotationTimer);
+    rotationTimer = setTimeout(function () { Reveal.slide(position.h, position.v); }, 350);
+  });
   Reveal.initialize({
     hash: true,
     // 固定本次開啟時的檢視模式。Reveal 離開捲動模式會用舊 HTML 重建投影片，
