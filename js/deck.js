@@ -129,13 +129,13 @@ function cloudColors() {
     : ['#0b7fb3', '#d4531f', '#b26a00', '#2e7d32', '#7b3fa0', '#00838f'];
 }
 function drawCloud(c) {
-  if (!c.data.length || typeof WordCloud === 'undefined' || !c.canvas.offsetWidth) return;
+  if (!c.data.length || typeof WordCloud === 'undefined' || !c.canvas.offsetWidth || !c.canvas.offsetHeight) return;
   c.canvas.width = c.canvas.offsetWidth;
   c.canvas.height = c.canvas.offsetHeight;
   const max = c.data[0][1];
   const colors = cloudColors();
   WordCloud(c.canvas, {
-    list: c.data.slice(0, 80).map(([w, n]) => [w, Math.max(22, Math.round((n / max) * 96))]),
+    list: c.data.slice(0, 80).map(([w, n]) => [w, Math.max(18, Math.round(22 + (n / max) * 38))]),
     gridSize: 8,
     weightFactor: 1,
     rotateRatio: 0.15,
