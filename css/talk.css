@@ -55,9 +55,9 @@
 .mini-poll .poll-opt .poll-bar { grid-column: 1; grid-row: 2; height: 10px; }
 .fb-join { text-align: center; }
 
-/* 手機直拿（Reveal 改成上下捲動）時，兩欄改單欄 */
+/* 手機仍使用縮放後的固定畫布，回饋區保留三欄避免內容超出投影片。 */
 @media (max-width: 760px) {
-  .fb { grid-template-columns: 1fr; }
+  .fb { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 200px; }
   .qr-trio { flex-wrap: wrap; gap: 14px; }
 }
 
